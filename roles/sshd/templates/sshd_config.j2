@@ -1,34 +1,29 @@
 Port 22
 AcceptEnv LANG LC_*
-ChallengeResponseAuthentication no
+KbdInteractiveAuthentication no
 GSSAPIAuthentication no
-HostKey /etc/ssh/ssh_host_rsa_key
-HostKey /etc/ssh/ssh_host_ed25519_key
-HostKey /etc/ssh/ssh_host_ecdsa_key
-PasswordAuthentication no
-PrintMotd no
-Protocol 2
-SyslogFacility AUTH
-UsePAM yes
-X11Forwarding no
-X11UseLocalhost no
-
-VersionAddendum none
-AddressFamily inet
-PermitEmptyPasswords no
-PermitUserEnvironment no
-LoginGraceTime 0
-UseDNS no
-HostbasedAuthentication no
-IgnoreRhosts yes
-AuthenticationMethods publickey
-PubkeyAuthentication yes
-
 ### ### https://www.ssh-audit.com/hardening_guides.html#debian_12
 # Supported HostKey algorithms by order of preference.
 HostKey /etc/ssh/ssh_host_ed25519_key
 HostKey /etc/ssh/ssh_host_rsa_key
 HostKey /etc/ssh/ssh_host_ecdsa_key
+
+PasswordAuthentication no
+PrintMotd no
+SyslogFacility AUTH
+UsePAM yes
+X11Forwarding no
+
+VersionAddendum none
+AddressFamily inet
+PermitEmptyPasswords no
+PermitUserEnvironment no
+LoginGraceTime 30
+UseDNS no
+HostbasedAuthentication no
+IgnoreRhosts yes
+AuthenticationMethods publickey
+PubkeyAuthentication yes
 
 HostKeyAlgorithms rsa-sha2-512,rsa-sha2-256,ssh-ed25519
 KexAlgorithms {{sshd_kex_list}}
